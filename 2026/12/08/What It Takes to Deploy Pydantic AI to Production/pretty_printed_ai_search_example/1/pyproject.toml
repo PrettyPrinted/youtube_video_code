@@ -1,0 +1,8 @@
+[project]
+name = "1"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "pydantic-ai-harness>=0.79.0",
+    "pydantic-ai-slim[openai]>=2.79.0",
+]
