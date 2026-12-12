@@ -298,3 +298,8 @@ dist
 .pnp.*
 
 !2024/09/25/How to Run Flask and Postgres in a Docker Environment/flaskexample/.env
+
+# Preserve the example databases imported from the original video archives.
+!/2019/03/20/Flask for Beginners Tutorial - Learn Flask in 40 Minutes/flask_for_beginners_guestbook_code/flask_guestbook/db.sqlite3
+!/2018/03/05/Getting Started With Django REST Framework/api_example/api_example/db.sqlite3
+!/2018/01/05/How Model Queries Work in Django/queries/db.sqlite3
