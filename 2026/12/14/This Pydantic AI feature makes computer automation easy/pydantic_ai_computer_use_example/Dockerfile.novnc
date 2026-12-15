@@ -1,0 +1,16 @@
+# syntax=docker/dockerfile:1
+FROM debian:bookworm-slim
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        xvfb xdotool x11-utils scrot util-linux fluxbox tint2 xterm firefox-esr \
+        fonts-dejavu-core fonts-wqy-microhei x11vnc novnc websockify \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY --chmod=755 <<'SCRIPT' /usr/local/bin/start-novnc
+#!/bin/sh
+set -e
+x11vnc -display "$DISPLAY" -localhost -rfbport 5900 -nopw -viewonly -forever -bg \
+    -o /tmp/x11vnc.log || { cat /tmp/x11vnc.log >&2; exit 1; }
+websockify --daemon --web /usr/share/novnc 6080 127.0.0.1:5900
+SCRIPT
